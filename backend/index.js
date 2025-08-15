@@ -1,3 +1,4 @@
+// ... your existing imports & setup
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -94,6 +95,22 @@ io.on('connection', async (socket) => {
         // Send chat history
         const messages = await Message.find({ room }).sort({ timestamp: 1 });
         socket.emit('message history', messages);
+    });
+
+    // ✅ NEW: Leave room handler (for "Back to Room" button)
+    socket.on('leave room', ({ room }) => {
+        const user = users.get(socket.id);
+        if (user && user.room === room) {
+            socket.leave(room);
+
+            if (roomOnlineCounts[room]) {
+                roomOnlineCounts[room]--;
+                if (roomOnlineCounts[room] < 0) roomOnlineCounts[room] = 0;
+            }
+
+            io.to(room).emit("online count", { room, count: roomOnlineCounts[room] });
+            users.delete(socket.id);
+        }
     });
 
     // New message

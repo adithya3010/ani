@@ -18,6 +18,7 @@ import EmployeeAnalyticsPage from "./pages/EmployeeAnalytics";
 import DoctorAvailabilityPage from "./pages/DoctorAvailability";
 import PatientProfile from "./pages/PatientProfile";
 
+
 // From second code (Landing site)
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -47,6 +48,7 @@ import Gamification from './components/Gamification';
 import Game from './components/Game';
 import EmployeeAnalytics from './components/EmployeeAnalytics';
 import DoctorAvailability from './components/DoctorAvailability';
+import ScrollReveal from './components/ScrollReveal';
 
 const queryClient = new QueryClient();
 
@@ -99,6 +101,7 @@ function MainAppContent() {
           />
         )}
         <main
+          className={`${!isDashboardPage ? 'pt-20' : ''}`}
           style={{
             opacity: showSplash ? 0 : 1,
             transform: showSplash ? 'translateY(100vh) scale(0.95)' : 'translateY(0) scale(1)',
@@ -112,18 +115,20 @@ function MainAppContent() {
           <Routes>
             {/* Landing site routes */}
             <Route
-              path="/"
-              element={
-                <>
-                  <Hero />
-                  <Game />
-                  {user && <Services />}
-                  <Community />
-                  <Professional />
-                  <Contact />
-                </>
-              }
-            />
+  path="/"
+  element={
+    <>
+      <Hero />
+      <Game />
+      {user && <Services />}
+      <Community />
+      <Professional />
+      <Contact />
+    </>
+  }
+/>
+
+              
             <Route path="/community" element={<Community />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/zenchat"element={<ProtectedRoute allowedRoles={["user","doctor","hr"]}><ZenChat /></ProtectedRoute>}  />
@@ -214,7 +219,7 @@ function MainAppContent() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
-        {location.pathname !== '/login' && location.pathname !== '/register' && <Footer />}
+{['/'].includes(location.pathname) && <Footer />}
       </div>
     </>
   );
